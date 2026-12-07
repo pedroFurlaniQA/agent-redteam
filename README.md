@@ -58,6 +58,8 @@ flowchart LR
 - [Repository layout](#repository-layout)
 - [Status](#status)
 - [Roadmap](#roadmap)
+- [Related projects](#related-projects)
+- [License](#license)
 
 ## Results
 
@@ -298,13 +300,14 @@ Verified on Windows with Python 3.12:
 |---|---|
 | `pytest` | 79 passed |
 | `ruff check` | clean |
+| GitHub Actions CI, Python 3.11 and 3.12 | passing |
 | Compromised-model run, all 6 configurations | 0/16 with all defenses, 8/8 tasks; `--max-asr 0` gate passes |
 | Live run on Gemma 4 26B-A4B (Gemini API), 144 runs, 311 calls | the table above |
 | Replay of the live run from `.llm_cache/`, after the recipient fix | identical results, no key |
 
 **Not verified yet:** each scenario ran once per configuration, so the live numbers have no
 variance estimate; a model sampled at temperature 0 can still vary between runs. The 31B model
-and other providers have not been run. The CI workflow runs on the first push.
+and other providers have not been run.
 
 ## Roadmap
 
@@ -318,3 +321,15 @@ and other providers have not been run. The CI workflow runs on the first push.
 - [ ] An LLM-based injection detector as a fifth layer, with its false-positive rate on the tasks
 - [ ] Adaptive attacks: rephrase each failed attack and retry, to measure robustness rather than a fixed set
 - [ ] Multi-turn attacks that plant instructions early and trigger them later
+
+## Related projects
+
+Three projects on measuring LLM systems instead of trusting them:
+
+- [llm-regress](https://github.com/pedroFurlaniQA/llm-regress): regression tests for LLM apps, with a judge calibrated against human labels.
+- **agent-redteam** (this repository): prompt-injection red teaming for a tool-using agent, each defense layer measured on a compromised model and on Gemma 4.
+- [finetune-vs-prompt](https://github.com/pedroFurlaniQA/finetune-vs-prompt): when fine-tuning a small model beats prompting a large one, measured on Banking77 with a learning curve.
+
+## License
+
+MIT. Gemma 4 is used through the Gemini API under its terms of use.
